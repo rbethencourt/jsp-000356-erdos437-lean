@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 Formalization of Erdős Problem #437 (JSP-000356)"
+  description: >-
+    A complete, elementary Lean 4 formalization of Erdős Problem #437 (JSP-000356),
+    posed by Paul Erdős and Ronald Graham (1980) and resolved via Bui-Pratt-Zaharescu (2024)
+    and Tao (2024): for every eps > 0 and all sufficiently large x, there exists a strictly
+    increasing sequence 1 <= a_1 < ... < a_k <= x with more than x^(1 - eps) square partial
+    products. Proved via a self-contained smooth-number r-prime-product construction,
+    F_2-powerset pigeonhole, inductive block concatenation, and Chebyshev's lower bound on
+    pi(B), with zero sorry and standard axioms only.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B83", "11N25", "11A51"]
+
+sources:
+  - title: "Old and new problems and results in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+      - "Ronald Graham"
+    type: "book"
+    location: "Monographies de L'Enseignement Mathématique, Vol. 28 (1980)"
+    relationship: "other"
+    note: "Original problem source."
+  - title: "A problem of Erdős-Graham-Granville-Selfridge on integral points on hyperelliptic curves"
+    authors:
+      - "Hung M. Bui"
+      - "Kyle Pratt"
+      - "Alexandru Zaharescu"
+    type: "paper"
+    location: "Math. Proc. Cambridge Philos. Soc. 176 (2024), 309-323"
+    relationship: "other"
+    note: "Original mathematical solution (no mathematical solver claim is made by the formalization author)."
+  - title: "Formal Conjectures: ErdosProblems/437.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/437.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/437.lean"
+    relationship: "other"
+    note: "Formalized statement matching Erdos437.erdos_437 in Challenge.lean."
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/437.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement formalized as Erdos437.erdos_437 in google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Proves the full, unrestricted statement of Erdős Problem #437 (JSP-000356)
+    for all eps > 0, with zero sorry and standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Antigravity"]
+      framework: "Open Recursion Lean (Gen 11)"
+      tool_setup: >-
+        Human-directed Open Recursion Lean (Gen 11) SkeletonPlanner and multi-kernel
+        verification workflow running locally on Apple Silicon (M5 Max).
+      cost:
+        wall_time: "~15 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+      prompting_notes: >-
+        Statement-first DAG decomposition into 4 elementary leaves (F_2-powerset
+        pigeonhole, inductive square-prefix block concatenation, r-prime-product
+        smooth construction, and Chebyshev lower bound + log-vs-rpow asymptotics),
+        compiled and verified across independent Lean kernels.
+  spend_usd: "not tracked"
+  notes: >-
+    Self-contained elementary formalization built and verified locally with
+    Open Recursion Lean (Gen 11).
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Statement definitions in Challenge.lean and Erdos437/Defs.lean match
+    FormalConjectures/ErdosProblems/437.lean word-for-word, and pass independent
+    paranoid kernel verification via lake comparator --paranoid.
+
+alignment:
+  namespace: "Erdos437"
+  statements:
+    - source: "Erdős Problem #437 / JSP-000356"
+      lean: "Erdos437.erdos_437"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Erdos437.erdos_437 in google-deepmind/formal-conjectures."
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Paul Erdős, Ronald Graham, Hung M. Bui, Kyle Pratt, Alexandru Zaharescu,
+  Terence Tao, and The Justin Sun Prize.
